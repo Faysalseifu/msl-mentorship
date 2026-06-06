@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+:root {
+  /* Base surfaces — stacked like layers of paper */
+  --surface-0: #F5F4F1;   /* page background */
+  --surface-1: #FFFFFF;   /* card level */
+  --surface-2: #FFFFFF;   /* elevated card, modal */
+  --surface-overlay: rgba(255, 255, 255, 0.72); /* frosted glass panels */
+
+  /* Brand */
+  --brand-teal: #0F6E56;  /* primary action, active states */
+  --brand-teal-l: #E1F5EE;  /* teal tints, subtle fills */
+  --brand-amber: #BA7517;  /* secondary accent, warnings */
+  --brand-amber-l: #FAEEDA;
+
+  /* Text */
+  --text-primary: #1A1A18;
+  --text-secondary: #5F5E5A;
+  --text-muted: #A8A69E;
+
+  /* Semantic */
+  --success: #1D9E75;
+  --warning: #EF9F27;
+  --danger: #D85A30;
+  --info: #3B8BD4;
+}
+
+.dark {
+  /* Base surfaces — dark mode anti-gravity */
+  --surface-0: #121212;   /* page background */
+  --surface-1: #1E1E1E;   /* card level */
+  --surface-2: #282828;   /* elevated card, modal */
+  --surface-overlay: rgba(30, 30, 30, 0.85); /* frosted glass panels */
+
+  /* Brand */
+  --brand-teal: #18A07E;  /* brighter teal for dark mode contrast */
+  --brand-teal-l: rgba(24, 160, 126, 0.15);  /* teal tints, subtle fills */
+  --brand-amber: #E29E2E;  /* secondary accent, warnings */
+  --brand-amber-l: rgba(226, 158, 46, 0.15);
+
+  /* Text */
+  --text-primary: #F5F4F1;
+  --text-secondary: #AFAEA8;
+  --text-muted: #787771;
+
+  /* Semantic */
+  --success: #22C55E;
+  --warning: #F59E0B;
+  --danger: #EF4444;
+  --info: #3B8BD4;
+}
+
+/* Smart adaptation for hardcoded white/black utility classes in dark mode */
+.dark .bg-white {
+  background-color: var(--surface-1);
+}
+.dark .bg-white\/70 {
+  background-color: rgba(30, 30, 30, 0.75);
+}
+.dark .bg-white\/50 {
+  background-color: rgba(30, 30, 30, 0.5);
+}
+.dark .border-black\/\[0\.04\],
+.dark .border-black\/\[0\.06\],
+.dark .border-black\/\[0\.08\],
+.dark .border-black\/\[0\.1\] {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.dark .bg-black\/\[0\.01\],
+.dark .bg-black\/\[0\.02\],
+.dark .bg-black\/\[0\.03\],
+.dark .bg-black\/\[0\.04\] {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+.dark .text-black {
+  color: var(--text-primary);
+}
+
+@theme inline {
+  --color-surface-0: var(--surface-0);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-overlay: var(--surface-overlay);
+
+  --color-brand-teal: var(--brand-teal);
+  --color-brand-teal-l: var(--brand-teal-l);
+  --color-brand-amber: var(--brand-amber);
+  --color-brand-amber-l: var(--brand-amber-l);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 24px rgba(0,0,0,0.07), 0 1px 4px rgba(0,0,0,0.04);
+  --shadow-lg: 0 12px 48px rgba(0,0,0,0.10), 0 2px 8px rgba(0,0,0,0.05);
+  --shadow-xl: 0 24px 80px rgba(0,0,0,0.14), 0 4px 16px rgba(0,0,0,0.06);
+
+  --font-display: var(--font-outfit), sans-serif;
+  --font-sans: var(--font-jakarta), sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+}
+
+/* Animations */
+@keyframes blob {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+}
+
+.animate-blob {
+  animation: blob 7s infinite;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
